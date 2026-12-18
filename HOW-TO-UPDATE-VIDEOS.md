@@ -4,6 +4,8 @@ Edit [`assets/videos.js`](https://github.com/indianbhaktidhara/indianbhaktidhara
 
 New uploads do not add themselves to the homepage cards. The YouTube uploads playlist link stays current automatically; to add a card, edit this file and commit the change.
 
+To add or edit playlist topics, use [`assets/playlists.js`](https://github.com/indianbhaktidhara/indianbhaktidhara.github.io/edit/main/assets/playlists.js). The playlist section supports topic search and group filters.
+
 Add one entry inside `window.IBD_VIDEOS`:
 
 ```js

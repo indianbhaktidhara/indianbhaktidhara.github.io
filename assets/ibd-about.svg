@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="110" y1="74" x2="820" y2="1034" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2B1D13"/>
+      <stop offset=".52" stop-color="#754329"/>
+      <stop offset="1" stop-color="#100F0B"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 476 -367 0 458 510)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E9B76D" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#E9B76D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="252" y1="559" x2="637" y2="851" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F2D294"/>
+      <stop offset="1" stop-color="#A86B35"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="452" y1="437" x2="453" y2="660" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF1C7"/>
+      <stop offset=".45" stop-color="#F7C879"/>
+      <stop offset="1" stop-color="#C45A2E"/>
+    </linearGradient>
+    <pattern id="grain" width="120" height="120" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="18" r="1" fill="#FFE8BE" fill-opacity=".12"/>
+      <circle cx="84" cy="72" r="1" fill="#FFE8BE" fill-opacity=".1"/>
+      <circle cx="48" cy="105" r="1" fill="#FFE8BE" fill-opacity=".08"/>
+    </pattern>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h900v1100H0z"/>
+  <path fill="url(#glow)" d="M0 0h900v1100H0z"/>
+  <path fill="url(#grain)" d="M0 0h900v1100H0z"/>
+  <circle cx="451" cy="555" r="273" stroke="#E4BD7E" stroke-opacity=".34"/>
+  <circle cx="451" cy="555" r="244" stroke="#E4BD7E" stroke-opacity=".24" stroke-dasharray="3 12"/>
+  <g stroke="#E9C990" stroke-opacity=".5" stroke-width="2">
+    <path d="M451 229v652M125 555h652M220 324l462 462m0-462L220 786"/>
+    <circle cx="451" cy="555" r="207"/>
+    <path d="M451 348c41 69 41 345 0 414m0-414c-41 69-41 345 0 414M244 555c69-41 345-41 414 0m-414 0c69 41 345 41 414 0"/>
+  </g>
+  <g fill="#C68C4C" fill-opacity=".56">
+    <path d="M45 1010h810v90H45z"/>
+    <path d="M70 979h760v32H70zm36-57h688v58H106zm52-34h584v35H158zm53-35h478v36H211z"/>
+  </g>
+  <g fill="url(#gold)" stroke="#F7DCA7" stroke-opacity=".48" stroke-width="3">
+    <path d="M451 470c-77-120-202-94-208 7-5 87 108 129 208 186-100-57-144-154-88-216 30-33 67-28 88 23Z"/>
+    <path d="M451 470c77-120 202-94 208 7 5 87-108 129-208 186 100-57 144-154 88-216-30-33-67-28-88 23Z"/>
+    <path d="M451 466c-128-39-196 64-145 139 43 63 130 63 145 58-15 5-105-24-115-84-9-53 53-96 115-113Z"/>
+    <path d="M451 466c128-39 196 64 145 139-43 63-130 63-145 58 15 5 105-24 115-84 9-53-53-96-115-113Z"/>
+    <path d="M451 452c-15-39-43-67-60-61 7 42 27 69 60 88 33-19 53-46 60-88-17-6-45 22-60 61Z"/>
+  </g>
+  <path fill="url(#flame)" d="M451 427c-32 44-50 73-43 106 5 25 22 43 43 51 21-8 38-26 43-51 7-33-11-62-43-106Z"/>
+  <path fill="#FFF5D9" fill-opacity=".85" d="M451 466c-12 21-19 38-16 54 2 12 8 20 16 24 8-4 14-12 16-24 3-16-4-33-16-54Z"/>
+  <path stroke="#F2D294" stroke-opacity=".72" stroke-width="4" d="M252 873h398"/>
+  <text x="451" y="948" fill="#F1D39B" font-family="serif" font-size="28" letter-spacing="8" text-anchor="middle">BHAV • BHAKTI • SHANTI</text>
+</svg>

@@ -4,6 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Indian Bhakti Dhara — bhajans, mantras, katha, aarti and spiritual journeys.">
+    <meta name="theme-color" content="#080806">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Indian Bhakti Dhara | A path of devotion">
+    <meta property="og:description" content="Sacred chants, timeless wisdom and devotional journeys—shared to bring the heart closer to the divine.">
+    <meta property="og:url" content="https://indianbhaktidhara.github.io/">
+    <meta property="og:image" content="https://indianbhaktidhara.github.io/assets/ibd-hero.svg">
     <title>Indian Bhakti Dhara | IBD</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,6 +29,7 @@
         }
         * { box-sizing: border-box; }
         html { scroll-behavior: smooth; }
+        :focus-visible { outline: 2px solid var(--gold-soft); outline-offset: 4px; }
         body {
             margin: 0;
             color: var(--cream);
@@ -67,17 +74,17 @@
         .menu-button { display: none; border: 0; color: white; background: none; font-size: 24px; }
 
         .hero {
-            min-height: 720px; height: 100vh; max-height: 900px;
+            min-height: 720px; height: min(100vh, 960px); max-height: 960px;
             display: grid; align-items: center; position: relative; overflow: hidden;
             background:
-                linear-gradient(90deg, rgba(8,8,6,.94) 8%, rgba(8,8,6,.72) 50%, rgba(8,8,6,.18)),
-                url("https://images.unsplash.com/photo-1606293926249-ed8d1bc5688e?auto=format&fit=crop&w=1800&q=85") center 48% / cover;
+                linear-gradient(90deg, rgba(8,8,6,.3), transparent 76%),
+                url("assets/ibd-hero.svg") center 48% / cover;
         }
         .hero::after {
             content: ""; position: absolute; inset: auto 0 0; height: 180px;
             background: linear-gradient(transparent, var(--ink));
         }
-        .hero-content { position: relative; z-index: 2; max-width: 680px; padding-top: 70px; }
+        .hero-content { position: relative; z-index: 2; max-width: 680px; padding-top: 50px; }
         .eyebrow {
             display: flex; align-items: center; gap: 12px; color: var(--gold-soft);
             text-transform: uppercase; letter-spacing: 4px; font-size: 12px; font-weight: 700;
@@ -91,6 +98,13 @@
         h1 em { display: block; color: var(--gold-soft); font-style: normal; }
         .hero-copy { max-width: 590px; color: #d1cfc5; font-size: 18px; margin-bottom: 32px; }
         .button-row { display: flex; gap: 12px; flex-wrap: wrap; }
+        .hero-note { margin: 24px 0 0; color: #d7c6a9; font-size: 12px; letter-spacing: 1.5px; }
+        .scroll-cue {
+            position: absolute; z-index: 2; bottom: 42px; right: max(24px, calc((100vw - 1160px) / 2));
+            display: flex; align-items: center; gap: 12px; color: #d7c6a9;
+            font-size: 10px; text-transform: uppercase; letter-spacing: 2px;
+        }
+        .scroll-cue::after { content: ""; width: 52px; height: 1px; background: var(--gold); }
         .button {
             min-height: 48px; display: inline-flex; align-items: center; justify-content: center;
             padding: 11px 20px; border: 1px solid var(--gold); border-radius: 2px;
@@ -110,7 +124,7 @@
         .section-heading p { color: var(--muted); margin: 0; }
         .latest-channel {
             display: grid; grid-template-columns: .8fr 1.2fr; gap: 32px; align-items: center;
-            padding: 24px; margin-bottom: 48px; border: 1px solid var(--line);
+            padding: 30px; margin-bottom: 48px; border: 1px solid var(--line); border-radius: 3px;
             background: linear-gradient(120deg, rgba(212,175,55,.07), transparent 65%), var(--surface);
         }
         .latest-channel h3 { margin: 12px 0; font-size: 28px; }
@@ -122,13 +136,9 @@
         .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
         .about-image {
             min-height: 540px; border: 1px solid var(--line); position: relative;
-            background: url("https://images.unsplash.com/photo-1615397323261-2d20bcf4e7e5?auto=format&fit=crop&w=1000&q=85") center / cover;
+            overflow: hidden; margin: 0; background: #241910;
         }
-        .about-image::before {
-            content: "ॐ"; position: absolute; right: 28px; bottom: 18px;
-            font-family: serif; color: var(--gold-soft); font-size: 84px;
-            text-shadow: 0 8px 30px #000;
-        }
+        .about-image img { width: 100%; height: 100%; min-height: inherit; position: absolute; inset: 0; object-fit: cover; }
         .about-copy h2 { font-size: clamp(36px, 5vw, 58px); line-height: 1.12; }
         .about-copy p { color: var(--muted); font-size: 16px; }
         .values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; }
@@ -169,10 +179,21 @@
         .event-date span { text-transform: uppercase; letter-spacing: 2px; font-size: 11px; }
         .event h3 { margin: 0 0 4px; font-size: 20px; }
         .event p { margin: 0; color: var(--muted); font-size: 13px; }
+        .event-empty {
+            display: grid; grid-template-columns: 56px 1fr auto; gap: 20px; align-items: center;
+            padding: 28px; border: 1px solid var(--line); background: rgba(255,255,255,.015);
+        }
+        .event-symbol {
+            width: 52px; height: 52px; display: grid; place-items: center; border: 1px solid var(--line);
+            border-radius: 50%; color: var(--gold-soft); font-family: serif; font-size: 24px;
+        }
+        .event-empty h3 { margin: 0 0 5px; font-size: 19px; }
+        .event-empty p { margin: 0; color: var(--muted); font-size: 13px; }
 
         .support-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
         .support-card {
             min-height: 290px; padding: 38px; border: 1px solid var(--line);
+            border-radius: 3px;
             background: linear-gradient(145deg, rgba(212,175,55,.06), transparent 70%), var(--surface);
         }
         .support-card h3 { font-size: 28px; }
@@ -189,6 +210,7 @@
             background: #151510; color: white; padding: 0 16px; outline: none;
         }
         .subscribe-form input:focus { border-color: var(--gold); }
+        .form-note { color: #858178; font-size: 11px; margin: 10px 0 0; }
 
         .contact-grid { display: grid; grid-template-columns: .75fr 1.25fr; gap: 70px; }
         .contact-details { color: var(--muted); }
@@ -200,6 +222,7 @@
         }
         .contact-form input:focus, .contact-form textarea:focus { border-color: var(--gold); }
         .contact-form textarea, .contact-form .full { grid-column: 1 / -1; }
+        .contact-form .form-note { grid-column: 1 / -1; margin: -4px 0 0; }
 
         footer { padding: 52px 0 24px; background: #050504; border-top: 1px solid var(--line); }
         .footer-grid { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: start; }
@@ -253,14 +276,17 @@
         @media (max-width: 620px) {
             .container { width: min(100% - 28px, 1160px); }
             section { padding: 72px 0; }
-            .hero { min-height: 650px; height: 86vh; background-position: 58% center; }
+            .hero { min-height: 650px; height: 86vh; background-position: 60% center; background-size: auto 100%; }
             .hero-content { padding-top: 30px; }
+            .scroll-cue { display: none; }
             h1 { font-size: 48px; }
             .hero-copy { font-size: 15px; }
             .values { grid-template-columns: 1fr; }
             .video-grid { grid-template-columns: 1fr; }
             .event { grid-template-columns: 82px 1fr; }
             .event .button { grid-column: 1 / -1; }
+            .event-empty { grid-template-columns: 48px 1fr; padding: 20px; }
+            .event-empty .button { grid-column: 1 / -1; }
             .support-card { padding: 28px; }
             .subscribe-form { display: grid; }
             .subscribe-form input { border-right: 1px solid #39382f; border-bottom: 0; }
@@ -302,14 +328,18 @@
                     <a class="button" href="#videos">Explore videos</a>
                     <a class="button outline" href="https://www.youtube.com/channel/UCzzSIieprFvZI8Tt2_1joQQ" target="_blank" rel="noopener noreferrer">Visit YouTube</a>
                 </div>
+                <p class="hero-note">BHAKTI &nbsp;·&nbsp; SEVA &nbsp;·&nbsp; SHANTI</p>
             </div>
         </div>
+        <a class="scroll-cue" href="#about">Discover the Dhara</a>
     </header>
 
     <main>
         <section class="about" id="about">
             <div class="container about-grid">
-                <div class="about-image reveal" role="img" aria-label="A serene devotional setting"></div>
+                <figure class="about-image reveal">
+                    <img src="assets/ibd-about.svg" alt="Original artwork of a glowing lotus diya within a sacred mandala" loading="lazy">
+                </figure>
                 <div class="about-copy reveal">
                     <div class="eyebrow">Our path</div>
                     <h2>A stream of devotion for every heart.</h2>
@@ -358,19 +388,15 @@
                 <div class="section-heading reveal">
                     <div class="eyebrow">Satsang calendar</div>
                     <h2>Gatherings &amp; observances</h2>
-                    <p>Add your confirmed programme details here before publishing.</p>
+                    <p>Join us online for devotional music, mantra and spiritual reflection.</p>
                 </div>
-                <div class="event-list reveal">
-                    <article class="event">
-                        <div class="event-date"><strong>21</strong><span>February</span></div>
-                        <div><h3>Maha Shivratri Live Sadhana</h3><p>Special all-night mantra and meditation session · Live on YouTube</p></div>
-                        <a class="button outline" href="https://www.youtube.com/channel/UCzzSIieprFvZI8Tt2_1joQQ" target="_blank" rel="noopener noreferrer">View live</a>
-                    </article>
-                    <article class="event">
-                        <div class="event-date"><strong>14</strong><span>March</span></div>
-                        <div><h3>Bhajan &amp; Kirtan Evening</h3><p>Community devotional gathering · Registration details to be announced</p></div>
-                        <a class="button outline" href="#contact">Enquire</a>
-                    </article>
+                <div class="event-empty reveal">
+                    <div class="event-symbol" aria-hidden="true">ॐ</div>
+                    <div>
+                        <h3>Upcoming gatherings will be announced here</h3>
+                        <p>Follow the channel for confirmed live sessions and new satsang announcements.</p>
+                    </div>
+                    <a class="button outline" href="https://www.youtube.com/channel/UCzzSIieprFvZI8Tt2_1joQQ" target="_blank" rel="noopener noreferrer">Follow on YouTube</a>
                 </div>
             </div>
         </section>
@@ -386,13 +412,13 @@
                     <article class="support-card">
                         <div class="eyebrow">Seva</div>
                         <h3>Support our work</h3>
-                        <p>Contribute to production, editing, translations and future pilgrimage stories. Add your verified donation link before launch.</p>
-                        <button class="button" type="button" id="supportButton">Donation details</button>
+                        <p>Your views, subscriptions and shares help devotional music and spiritual stories reach more people.</p>
+                        <a class="button" href="https://www.youtube.com/channel/UCzzSIieprFvZI8Tt2_1joQQ" target="_blank" rel="noopener noreferrer">Support on YouTube</a>
                     </article>
                     <article class="support-card">
                         <div class="eyebrow">Community</div>
                         <h3>Join the Dhara</h3>
-                        <p>Receive new video announcements, event updates and occasional reflections in your inbox.</p>
+                        <p>Request occasional updates about new videos, live sessions and reflections.</p>
                         <a class="button outline" href="#newsletter">Join newsletter</a>
                     </article>
                 </div>
@@ -404,10 +430,11 @@
                 <div>
                     <div class="eyebrow">Monthly letters</div>
                     <h2>Stay close to the sacred.</h2>
+                    <p class="form-note">Your email app will open with a subscription request for you to review and send.</p>
                 </div>
                 <form class="subscribe-form" id="subscribeForm">
                     <input type="email" id="emailInput" placeholder="Your email address" aria-label="Email address" required>
-                    <button class="button" type="submit">Subscribe</button>
+                    <button class="button" type="submit">Request updates</button>
                 </form>
             </div>
         </section>
@@ -425,6 +452,7 @@
                     <input type="text" class="full" name="subject" placeholder="Subject" aria-label="Subject" required>
                     <textarea class="full" name="message" rows="5" placeholder="Your message" aria-label="Your message" required></textarea>
                     <button class="button full" type="submit">Send message</button>
+                    <p class="form-note">This opens your email app with your message. Review and send it there.</p>
                 </form>
             </div>
         </section>
@@ -556,18 +584,23 @@
             if (event.key === "Escape") closeModal();
         });
 
-        document.getElementById("supportButton").addEventListener("click", () => {
-            showToast("Verified donation details have not been added yet.");
-        });
         document.getElementById("subscribeForm").addEventListener("submit", event => {
             event.preventDefault();
-            showToast("Thank you for joining the Dhara!");
-            event.target.reset();
+            const email = document.getElementById("emailInput").value.trim();
+            const subject = encodeURIComponent("Newsletter request — Indian Bhakti Dhara");
+            const body = encodeURIComponent(`Please add ${email} to the Indian Bhakti Dhara updates list.`);
+            window.location.href = `mailto:indianbhaktidhara@gmail.com?subject=${subject}&body=${body}`;
+            showToast("Your email app should open. Send the draft to request updates.");
         });
         document.getElementById("contactForm").addEventListener("submit", event => {
             event.preventDefault();
-            showToast("Thank you. Your message is ready to be sent.");
-            event.target.reset();
+            const fields = new FormData(event.currentTarget);
+            const subject = encodeURIComponent(fields.get("subject"));
+            const body = encodeURIComponent(
+                `Name: ${fields.get("name")}\nEmail: ${fields.get("email")}\n\n${fields.get("message")}`
+            );
+            window.location.href = `mailto:indianbhaktidhara@gmail.com?subject=${subject}&body=${body}`;
+            showToast("Your email app should open. Send the draft to deliver your message.");
         });
 
         document.getElementById("year").textContent = new Date().getFullYear();

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1100" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="180" y1="50" x2="1650" y2="1040" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#11100F"/>
+      <stop offset=".46" stop-color="#352016"/>
+      <stop offset=".76" stop-color="#A85B2E"/>
+      <stop offset="1" stop-color="#27150F"/>
+    </linearGradient>
+    <radialGradient id="sunset" cx="0" cy="0" r="1" gradientTransform="matrix(-623 554 -403 -453 1390 440)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F4BE72" stop-opacity=".85"/>
+      <stop offset=".34" stop-color="#D47C43" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#6A3525" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="water" x1="1160" y1="680" x2="1155" y2="1100" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A85B37" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#17100D"/>
+    </linearGradient>
+    <linearGradient id="stone" x1="1310" y1="355" x2="1610" y2="755" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D7A66A"/>
+      <stop offset="1" stop-color="#55311F"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="210" y1="520" x2="1250" y2="530" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#090908" stop-opacity=".98"/>
+      <stop offset=".58" stop-color="#090908" stop-opacity=".74"/>
+      <stop offset="1" stop-color="#090908" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="blur" x="730" y="0" width="1150" height="1000" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="58"/>
+    </filter>
+    <pattern id="ripples" width="160" height="42" patternUnits="userSpaceOnUse">
+      <path d="M0 21c22-8 43-8 65 0s43 8 65 0 22-8 30-7" stroke="#E3AE72" stroke-opacity=".28" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1800v1100H0z"/>
+  <path fill="url(#sunset)" d="M0 0h1800v1100H0z"/>
+  <circle cx="1420" cy="416" r="222" fill="#F2C98C" fill-opacity=".12" filter="url(#blur)"/>
+  <circle cx="1420" cy="416" r="126" fill="#F7D49D" fill-opacity=".75"/>
+  <circle cx="1420" cy="416" r="164" stroke="#F2C98C" stroke-opacity=".3"/>
+  <g stroke="#F0CC94" stroke-opacity=".27">
+    <circle cx="1420" cy="416" r="188"/>
+    <circle cx="1420" cy="416" r="204"/>
+    <path d="M1420 196v440M1200 416h440M1264 260l312 312m0-312-312 312"/>
+    <path d="M1420 226c24 54 24 326 0 380m0-380c-24 54-24 326 0 380M1230 416c54-24 326-24 380 0m-380 0c54 24 326 24 380 0"/>
+  </g>
+  <path fill="#291914" fill-opacity=".62" d="M0 687c228-100 401-116 603-55 192 57 344 40 507-43 203-104 442-111 690-19v530H0V687Z"/>
+  <path fill="url(#water)" d="M0 731c258-86 434-80 622-30 215 58 376 37 556-34 235-92 422-78 622-5v438H0V731Z"/>
+  <path fill="url(#ripples)" opacity=".8" d="M0 735h1800v365H0z"/>
+  <g fill="#21130F">
+    <path d="M1242 697V518h42V404h37V284l56-79 56 79v120h37v114h43v179h-271Z"/>
+    <path d="M1489 697V467h38V359h31V244l49-72 49 72v115h31v108h38v230h-236Z"/>
+    <path d="M1627 697V534h30V446h24v-92l41-62 41 62v92h24v88h30v163h-190Z"/>
+    <path d="M1191 525h442v22h-442zm-34 144h537v34h-537z"/>
+  </g>
+  <g fill="url(#stone)" stroke="#E5BD82" stroke-opacity=".38" stroke-width="3">
+    <path d="M1284 697V518h42V404h37V284l56-79 56 79v120h37v114h43v179h-271Z"/>
+    <path d="M1530 697V467h38V359h31V244l49-72 49 72v115h31v108h38v230h-236Z"/>
+    <path d="M1662 697V534h30V446h24v-92l41-62 41 62v92h24v88h30v163h-190Z"/>
+    <path d="M1250 519h279v19h-279zm-36 145h485v32h-485z"/>
+  </g>
+  <g stroke="#F3D5A5" stroke-opacity=".52" stroke-width="5">
+    <path d="M1419 204v-57m0 0-22 34m22-34 22 34"/>
+    <path d="M1648 174v-53m0 0-19 30m19-30 19 30"/>
+    <path d="M1768 293v-44m0 0-15 24m15-24 15 24"/>
+  </g>
+  <g fill="#FFE0A7" opacity=".8">
+    <circle cx="1134" cy="262" r="3"/><circle cx="1284" cy="165" r="2"/>
+    <circle cx="1608" cy="206" r="3"/><circle cx="1702" cy="393" r="2"/>
+    <circle cx="1195" cy="376" r="2"/><circle cx="1516" cy="120" r="2"/>
+  </g>
+  <path fill="url(#shade)" d="M0 0h1450v1100H0z"/>
+  <path stroke="#D8AE70" stroke-opacity=".45" d="M60 1010h1680"/>
+</svg>

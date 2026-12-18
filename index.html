@@ -174,6 +174,22 @@
         .format-card h3 { margin: 18px 0 4px; font-size: 19px; }
         .format-card p { margin: 0; color: var(--muted); font-size: 12px; }
         .format-link { margin-top: 20px; color: var(--gold-soft); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; }
+        .playlist-section { background: var(--surface); }
+        .playlist-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+        .playlist-card {
+            min-height: 175px; padding: 22px; display: flex; flex-direction: column;
+            justify-content: space-between; border: 1px solid var(--line);
+            background: linear-gradient(145deg, rgba(212,175,55,.08), transparent 70%), #10100d;
+            text-decoration: none; transition: transform .25s ease, border-color .25s ease;
+        }
+        .playlist-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+        .playlist-label { color: var(--gold-soft); font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; }
+        .playlist-card h3 { margin: 12px 0 4px; font-size: 20px; }
+        .playlist-card p { margin: 0; color: var(--muted); font-size: 12px; }
+        .playlist-open { margin-top: 16px; color: var(--gold-soft); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
+        .live-section { background: var(--ink); }
+        .live-section .section-heading { margin-bottom: 30px; }
+        .live-action { margin-top: 28px; }
 
         .about { background: var(--surface); }
         .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
@@ -331,6 +347,7 @@
             .about-grid { gap: 40px; }
             .about-image { min-height: 420px; }
             .video-grid { grid-template-columns: repeat(2, 1fr); }
+            .playlist-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
         @media (max-width: 620px) {
             .container { width: min(100% - 28px, 1160px); }
@@ -342,6 +359,7 @@
             .hero-copy { font-size: 15px; }
             .values { grid-template-columns: 1fr; }
             .video-grid { grid-template-columns: 1fr; }
+            .playlist-grid { grid-template-columns: 1fr; }
             .format-card { min-height: 170px; padding: 18px; }
             .event { grid-template-columns: 82px 1fr; }
             .event .button { grid-column: 1 / -1; }
@@ -371,6 +389,8 @@
             <div class="nav-links" id="navLinks">
                 <a href="#about">About</a>
                 <a href="#videos">Videos</a>
+                <a href="#playlists">Playlists</a>
+                <a href="#live">Live</a>
                 <a href="#events">Events</a>
                 <a href="#support">Support</a>
                 <a href="#contact">Contact</a>
@@ -440,13 +460,13 @@
                         <span class="format-icon" aria-hidden="true">▣</span>
                         <div><h3>Shorts</h3><p>Quick moments of devotion</p><span class="format-link">Watch shorts →</span></div>
                     </a>
-                    <a class="format-card reveal" href="https://www.youtube.com/channel/UCzzSIieprFvZI8Tt2_1joQQ/playlists">
+                    <a class="format-card reveal" href="#playlists">
                         <span class="format-icon" aria-hidden="true">▤</span>
                         <div><h3>Playlists</h3><p>Listen by mood &amp; practice</p><span class="format-link">Browse playlists →</span></div>
                     </a>
-                    <a class="format-card reveal" href="https://www.youtube.com/channel/UCzzSIieprFvZI8Tt2_1joQQ/streams">
+                    <a class="format-card reveal" href="#live">
                         <span class="format-icon" aria-hidden="true">◉</span>
-                        <div><h3>Live &amp; streams</h3><p>Join chants and live sessions</p><span class="format-link">Find live streams →</span></div>
+                        <div><h3>Live &amp; replays</h3><p>Join chants and recorded sessions</p><span class="format-link">Explore live sessions →</span></div>
                     </a>
                 </div>
                 <div class="section-heading archive-heading reveal">
@@ -456,6 +476,67 @@
                 </div>
                 <div class="filters reveal" id="filters"></div>
                 <div class="video-grid" id="videoGrid"></div>
+            </div>
+        </section>
+
+        <section class="playlist-section" id="playlists">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <div class="eyebrow">Listen by journey</div>
+                    <h2>Curated playlists</h2>
+                    <p>Explore Indian Bhakti Dhara collections for scripture, devotion, festivals and pilgrimage.</p>
+                </div>
+                <div class="playlist-grid">
+                    <a class="playlist-card reveal" href="https://www.youtube.com/playlist?list=PLJpJWE-01owY">
+                        <span class="playlist-label">Scripture · playlist</span>
+                        <div><h3>Bhagavad Gita</h3><p>Arjuna's questions and the Gita's timeless wisdom.</p></div>
+                        <span class="playlist-open">Open IBD playlist →</span>
+                    </a>
+                    <a class="playlist-card reveal" href="https://www.youtube.com/playlist?list=PLE-vZoms803Q">
+                        <span class="playlist-label">Epic · playlist</span>
+                        <div><h3>Ramayana Yatra</h3><p>Walk through the Ramayana, one story at a time.</p></div>
+                        <span class="playlist-open">Open IBD playlist →</span>
+                    </a>
+                    <a class="playlist-card reveal" href="https://www.youtube.com/playlist?list=PLTs2NgKbQd9I">
+                        <span class="playlist-label">Devotion · playlist</span>
+                        <div><h3>Krishna Katha</h3><p>Stories and teachings from the life of Krishna.</p></div>
+                        <span class="playlist-open">Open IBD playlist →</span>
+                    </a>
+                    <a class="playlist-card reveal" href="https://www.youtube.com/playlist?list=PLYrfLE6l4iFg">
+                        <span class="playlist-label">Sacred places · playlist</span>
+                        <div><h3>12 Jyotirlinga</h3><p>Discover the stories of the twelve Jyotirlingas.</p></div>
+                        <span class="playlist-open">Open IBD playlist →</span>
+                    </a>
+                    <a class="playlist-card reveal" href="https://www.youtube.com/playlist?list=PLKRtfZYHID7I">
+                        <span class="playlist-label">Traditions · playlist</span>
+                        <div><h3>Festival &amp; Vrat Katha</h3><p>Stories and meaning behind festivals and observances.</p></div>
+                        <span class="playlist-open">Open IBD playlist →</span>
+                    </a>
+                    <a class="playlist-card reveal" href="https://www.youtube.com/playlist?list=PLNz4FMzWEuvQ">
+                        <span class="playlist-label">Stories · playlist</span>
+                        <div><h3>Bhakti Katha</h3><p>Devotional stories and spiritual reflections.</p></div>
+                        <span class="playlist-open">Open IBD playlist →</span>
+                    </a>
+                    <a class="playlist-card reveal" href="https://www.youtube.com/playlist?list=PLAyqKui3LS0o">
+                        <span class="playlist-label">On the road · playlist</span>
+                        <div><h3>Road Trip Yatra</h3><p>Travel to sacred destinations with Indian Bhakti Dhara.</p></div>
+                        <span class="playlist-open">Open IBD playlist →</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="live-section" id="live">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <div class="eyebrow">Chant together</div>
+                    <h2>Live sessions &amp; replays</h2>
+                    <p>Join Indian Bhakti Dhara naam jaap and mantra sessions. Select a card to watch.</p>
+                </div>
+                <div class="video-grid" id="liveGrid"></div>
+                <div class="button-row live-action">
+                    <a class="button outline" href="https://www.youtube.com/channel/UCzzSIieprFvZI8Tt2_1joQQ/streams">View IBD live streams</a>
+                </div>
             </div>
         </section>
 
@@ -637,18 +718,15 @@
             });
         }
 
-        function renderGrid() {
-            const grid = document.getElementById("videoGrid");
-            const visible = [...VIDEOS]
-                .sort((a, b) => (b.publishedAt || "").localeCompare(a.publishedAt || ""))
-                .filter(video => activeCategory === "All" || video.category === activeCategory);
-            grid.innerHTML = visible.map((video, index) => {
+        function renderVideoCards(grid, videos, badgeLabel) {
+            grid.innerHTML = videos.map((video, index) => {
                 const dateLabel = video.publishedAt
                     ? new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", year: "numeric" }).format(new Date(`${video.publishedAt}T12:00:00`))
                     : video.category === "Live Jaap" ? "Live jaap" : "Channel archive";
+                const showBadge = badgeLabel && (badgeLabel !== "Latest upload" || index === 0);
                 return `
-                <article class="video-card reveal visible${index === 0 && activeCategory === "All" ? " latest" : ""}" data-id="${video.id}" tabindex="0" role="button" aria-label="Play ${video.title}">
-                    ${index === 0 && activeCategory === "All" ? '<span class="video-badge">Latest upload</span>' : ""}
+                <article class="video-card reveal visible${badgeLabel === "Latest upload" && index === 0 ? " latest" : ""}" data-id="${video.id}" tabindex="0" role="button" aria-label="Play ${video.title}">
+                    ${showBadge ? `<span class="video-badge">${badgeLabel}</span>` : ""}
                     <img src="https://i.ytimg.com/vi/${video.id}/hqdefault.jpg" alt="${video.title}" loading="lazy">
                     <div class="video-info">
                         <span>${video.category}</span>
@@ -665,6 +743,18 @@
                     if (event.key === "Enter" || event.key === " ") open();
                 });
             });
+        }
+
+        function renderGrid() {
+            const videos = [...VIDEOS]
+            .sort((a, b) => (b.publishedAt || "").localeCompare(a.publishedAt || ""))
+            .filter(video => activeCategory === "All" || video.category === activeCategory);
+            renderVideoCards(document.getElementById("videoGrid"), videos, activeCategory === "All" ? "Latest upload" : "");
+        }
+
+        function renderLiveGrid() {
+            const liveVideos = VIDEOS.filter(video => video.category === "Live Jaap");
+            renderVideoCards(document.getElementById("liveGrid"), liveVideos, "Live session");
         }
 
         function openModal(id) {
@@ -726,6 +816,7 @@
         renderLatestVideo();
         renderFilters();
         renderGrid();
+        renderLiveGrid();
 
         const observer = new IntersectionObserver(entries => {
             entries.forEach(entry => {

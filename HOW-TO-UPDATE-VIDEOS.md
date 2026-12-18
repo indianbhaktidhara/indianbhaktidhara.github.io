@@ -12,6 +12,7 @@ Add one entry inside `window.IBD_VIDEOS`:
 
 - Get the ID from the end of `youtu.be/VIDEOID` or after `v=` in a YouTube link.
 - Use `Shorts` for a Short. Other categories are `Bhajans`, `Gita & Katha`, `Yatra`, `Live Jaap`, and `Stotram`.
+- Use `Live Jaap` for a live session or replay; it appears in both Recent videos and Live sessions.
 - Use the upload date as `YYYY-MM-DD`. Cards sort newest first; when two items share a date, put the one you want featured first.
 - The featured video and its thumbnail update from the newest dated entry automatically.
 - In GitHub, commit the edit to `main`. GitHub Pages publishes the update automatically, usually within a few minutes.

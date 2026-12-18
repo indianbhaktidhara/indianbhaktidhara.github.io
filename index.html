@@ -122,6 +122,22 @@
         .section-heading.center .eyebrow { justify-content: center; }
         .section-heading h2 { font-size: clamp(34px, 5vw, 56px); line-height: 1.12; margin: 16px 0 12px; }
         .section-heading p { color: var(--muted); margin: 0; }
+        .release-banner {
+            display: grid; grid-template-columns: 1.15fr .85fr; gap: 30px; align-items: center;
+            padding: 28px; margin-bottom: 24px; border: 1px solid rgba(212,175,55,.34);
+            background: linear-gradient(110deg, rgba(212,175,55,.1), transparent 68%), var(--surface);
+        }
+        .release-copy h3 { margin: 14px 0 10px; font-size: clamp(24px, 3vw, 36px); }
+        .release-copy p { margin: 0 0 20px; max-width: 520px; color: var(--muted); }
+        .release-art {
+            min-height: 220px; display: flex; flex-direction: column; justify-content: space-between;
+            padding: 20px; border: 1px solid rgba(255,255,255,.12);
+            background: linear-gradient(90deg, rgba(8,8,6,.45), rgba(8,8,6,.05)), url("assets/ibd-hero.svg") 70% 48% / cover;
+        }
+        .release-art span { color: var(--gold-soft); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; }
+        .release-art strong { font-family: var(--serif); font-size: clamp(24px, 3vw, 36px); line-height: 1.1; text-transform: uppercase; }
+        .channel-heading { margin: 0 0 18px; }
+        .channel-heading h3 { margin: 9px 0 0; font-size: clamp(21px, 3vw, 30px); }
         .latest-channel {
             display: grid; grid-template-columns: .8fr 1.2fr; gap: 32px; align-items: center;
             padding: 30px; margin-bottom: 48px; border: 1px solid var(--line); border-radius: 3px;
@@ -131,6 +147,25 @@
         .latest-channel p { color: var(--muted); margin: 0 0 20px; }
         .channel-player { aspect-ratio: 16/9; background: #000; }
         .channel-player iframe { width: 100%; height: 100%; border: 0; }
+        .channel-formats {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+            margin: 0 0 54px;
+        }
+        .format-card {
+            min-height: 190px; padding: 22px; display: flex; flex-direction: column;
+            align-items: flex-start; justify-content: space-between; position: relative; overflow: hidden;
+            border: 1px solid var(--line); background: linear-gradient(145deg, rgba(212,175,55,.08), transparent 70%), var(--surface);
+            text-decoration: none; transition: transform .25s ease, border-color .25s ease;
+        }
+        .format-card::after {
+            content: ""; position: absolute; width: 120px; height: 120px; border: 1px solid rgba(212,175,55,.12);
+            border-radius: 50%; right: -44px; top: -40px; box-shadow: 0 0 0 18px rgba(212,175,55,.025), 0 0 0 38px rgba(212,175,55,.02);
+        }
+        .format-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+        .format-icon { color: var(--gold-soft); font-size: 24px; line-height: 1; }
+        .format-card h3 { margin: 18px 0 4px; font-size: 19px; }
+        .format-card p { margin: 0; color: var(--muted); font-size: 12px; }
+        .format-link { margin-top: 20px; color: var(--gold-soft); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; }
 
         .about { background: var(--surface); }
         .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
@@ -268,7 +303,9 @@
             .nav-links a { padding: 14px; border-bottom: 1px solid #24241e; }
             .menu-button { display: block; }
             .about-grid, .support-grid, .newsletter-inner, .contact-grid { grid-template-columns: 1fr; }
+            .release-banner { grid-template-columns: 1fr; }
             .latest-channel { grid-template-columns: 1fr; }
+            .channel-formats { grid-template-columns: repeat(2, 1fr); }
             .about-grid { gap: 40px; }
             .about-image { min-height: 420px; }
             .video-grid { grid-template-columns: repeat(2, 1fr); }
@@ -283,6 +320,7 @@
             .hero-copy { font-size: 15px; }
             .values { grid-template-columns: 1fr; }
             .video-grid { grid-template-columns: 1fr; }
+            .format-card { min-height: 170px; padding: 18px; }
             .event { grid-template-columns: 82px 1fr; }
             .event .button { grid-column: 1 / -1; }
             .event-empty { grid-template-columns: 48px 1fr; padding: 20px; }
@@ -326,7 +364,7 @@
                 <p class="hero-copy">Sacred chants, timeless wisdom and devotional journeys—shared to bring the heart closer to the divine.</p>
                 <div class="button-row">
                     <a class="button" href="#videos">Explore videos</a>
-                    <a class="button outline" href="https://www.youtube.com/channel/UCzzSIieprFvZI8Tt2_1joQQ" target="_blank" rel="noopener noreferrer">Visit YouTube</a>
+                    <a class="button outline" href="https://www.youtube.com/channel/UCzzSIieprFvZI8Tt2_1joQQ">Visit YouTube</a>
                 </div>
                 <p class="hero-note">BHAKTI &nbsp;·&nbsp; SEVA &nbsp;·&nbsp; SHANTI</p>
             </div>
@@ -335,6 +373,74 @@
     </header>
 
     <main>
+        <section class="showcase" id="videos">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <div class="eyebrow">Watch & listen</div>
+                    <h2>Latest from the Dhara</h2>
+                    <p>Start with the newest release, then explore bhajans, Shorts, playlists and live sessions.</p>
+                </div>
+                <div class="latest-channel reveal">
+                    <div>
+                        <div class="eyebrow">Newest upload</div>
+                        <h3>Watch the latest release</h3>
+                        <p>This channel playlist starts with the newest upload and stays current as new videos are published.</p>
+                        <a class="button outline" href="https://www.youtube.com/channel/UCzzSIieprFvZI8Tt2_1joQQ">Visit the channel</a>
+                    </div>
+                    <div class="channel-player">
+                        <iframe
+                            src="https://www.youtube.com/embed/videoseries?list=UUzzSIieprFvZI8Tt2_1joQQ"
+                            title="Latest Indian Bhakti Dhara YouTube uploads"
+                            loading="lazy"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen></iframe>
+                    </div>
+                </div>
+                <div class="release-banner reveal">
+                    <div class="release-copy">
+                        <div class="eyebrow">Coming next</div>
+                        <h3>A new moment of bhakti is on the way.</h3>
+                        <p>The next confirmed video release will be featured here. Subscribe to catch the premiere as soon as it arrives.</p>
+                        <a class="button" href="https://www.youtube.com/channel/UCzzSIieprFvZI8Tt2_1joQQ?sub_confirmation=1">Get release alerts</a>
+                    </div>
+                    <div class="release-art" role="img" aria-label="Indian Bhakti Dhara next release announcement">
+                        <span>Indian Bhakti Dhara · Premiere</span>
+                        <strong>Coming<br>soon</strong>
+                    </div>
+                </div>
+                <div class="channel-heading reveal">
+                    <div class="eyebrow">Explore by format</div>
+                    <h3>Choose your way into the Dhara</h3>
+                </div>
+                <div class="channel-formats" aria-label="Explore Indian Bhakti Dhara on YouTube">
+                    <a class="format-card reveal" href="https://www.youtube.com/channel/UCzzSIieprFvZI8Tt2_1joQQ/videos">
+                        <span class="format-icon" aria-hidden="true">▶</span>
+                        <div><h3>Videos</h3><p>Bhajans, katha &amp; journeys</p><span class="format-link">Explore videos →</span></div>
+                    </a>
+                    <a class="format-card reveal" href="https://www.youtube.com/channel/UCzzSIieprFvZI8Tt2_1joQQ/shorts">
+                        <span class="format-icon" aria-hidden="true">▣</span>
+                        <div><h3>Shorts</h3><p>Quick moments of devotion</p><span class="format-link">Watch shorts →</span></div>
+                    </a>
+                    <a class="format-card reveal" href="https://www.youtube.com/channel/UCzzSIieprFvZI8Tt2_1joQQ/playlists">
+                        <span class="format-icon" aria-hidden="true">▤</span>
+                        <div><h3>Playlists</h3><p>Listen by mood &amp; practice</p><span class="format-link">Browse playlists →</span></div>
+                    </a>
+                    <a class="format-card reveal" href="https://www.youtube.com/channel/UCzzSIieprFvZI8Tt2_1joQQ/streams">
+                        <span class="format-icon" aria-hidden="true">◉</span>
+                        <div><h3>Live &amp; streams</h3><p>Join chants and live sessions</p><span class="format-link">Find live streams →</span></div>
+                    </a>
+                </div>
+                <div class="section-heading archive-heading reveal">
+                    <div class="eyebrow">Explore the archive</div>
+                    <h2>More to explore</h2>
+                    <p>Find a devotional path for your day and settle into the videos you love.</p>
+                </div>
+                <div class="filters reveal" id="filters"></div>
+                <div class="video-grid" id="videoGrid"></div>
+            </div>
+        </section>
+
         <section class="about" id="about">
             <div class="container about-grid">
                 <figure class="about-image reveal">
@@ -354,35 +460,6 @@
             </div>
         </section>
 
-        <section class="showcase" id="videos">
-            <div class="container">
-                <div class="section-heading reveal">
-                    <div class="eyebrow">Watch & listen</div>
-                    <h2>Featured from the channel</h2>
-                    <p>Choose a path of devotion, reflection, or spiritual learning. New uploads appear in the channel playlist automatically.</p>
-                </div>
-                <div class="latest-channel reveal">
-                    <div>
-                        <div class="eyebrow">Always current</div>
-                        <h3>Latest from Indian Bhakti Dhara</h3>
-                        <p>This playlist stays connected to the channel, so new YouTube uploads show up here automatically.</p>
-                        <a class="button outline" href="https://www.youtube.com/channel/UCzzSIieprFvZI8Tt2_1joQQ" target="_blank" rel="noopener noreferrer">Visit the channel</a>
-                    </div>
-                    <div class="channel-player">
-                        <iframe
-                            src="https://www.youtube.com/embed/videoseries?list=UUzzSIieprFvZI8Tt2_1joQQ"
-                            title="Latest Indian Bhakti Dhara YouTube uploads"
-                            loading="lazy"
-                            referrerpolicy="strict-origin-when-cross-origin"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            allowfullscreen></iframe>
-                    </div>
-                </div>
-                <div class="filters reveal" id="filters"></div>
-                <div class="video-grid" id="videoGrid"></div>
-            </div>
-        </section>
-
         <section class="events" id="events">
             <div class="container">
                 <div class="section-heading reveal">
@@ -396,7 +473,7 @@
                         <h3>Upcoming gatherings will be announced here</h3>
                         <p>Follow the channel for confirmed live sessions and new satsang announcements.</p>
                     </div>
-                    <a class="button outline" href="https://www.youtube.com/channel/UCzzSIieprFvZI8Tt2_1joQQ" target="_blank" rel="noopener noreferrer">Follow on YouTube</a>
+                    <a class="button outline" href="https://www.youtube.com/channel/UCzzSIieprFvZI8Tt2_1joQQ">Follow on YouTube</a>
                 </div>
             </div>
         </section>
@@ -413,7 +490,7 @@
                         <div class="eyebrow">Seva</div>
                         <h3>Support our work</h3>
                         <p>Your views, subscriptions and shares help devotional music and spiritual stories reach more people.</p>
-                        <a class="button" href="https://www.youtube.com/channel/UCzzSIieprFvZI8Tt2_1joQQ" target="_blank" rel="noopener noreferrer">Support on YouTube</a>
+                        <a class="button" href="https://www.youtube.com/channel/UCzzSIieprFvZI8Tt2_1joQQ">Support on YouTube</a>
                     </article>
                     <article class="support-card">
                         <div class="eyebrow">Community</div>
@@ -466,23 +543,23 @@
                     <p class="footer-tag">Indian Bhakti Dhara · A path of devotion.</p>
                 </div>
                 <div class="social-links" aria-label="Indian Bhakti Dhara social platforms">
-                    <a href="https://www.youtube.com/channel/UCzzSIieprFvZI8Tt2_1joQQ" target="_blank" rel="noopener noreferrer">YouTube</a>
-                    <a href="https://instagram.com/indianbhaktidhara" target="_blank" rel="noopener noreferrer">Instagram</a>
-                    <a href="https://www.threads.net/@indianbhaktidhara" target="_blank" rel="noopener noreferrer">Threads</a>
-                    <a href="https://www.facebook.com/share/1CoXdpRr1S/" target="_blank" rel="noopener noreferrer">Facebook</a>
-                    <a href="https://whatsapp.com/channel/0029Vb5YARhLNSaE4zCscQ38" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-                    <a href="https://t.me/indianbhaktidhara" target="_blank" rel="noopener noreferrer">Telegram</a>
-                    <a href="https://indianbhaktidhara.substack.com" target="_blank" rel="noopener noreferrer">Substack</a>
-                    <a href="https://www.reddit.com/user/indianbhaktidhara/" target="_blank" rel="noopener noreferrer">Reddit</a>
-                    <a href="https://bsky.app/profile/indianbhaktidhara.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a>
-                    <a href="https://medium.com/@indianbhaktidhara" target="_blank" rel="noopener noreferrer">Medium</a>
-                    <a href="https://pin.it/5iQtBc5Af" target="_blank" rel="noopener noreferrer">Pinterest</a>
-                    <a href="https://sharechat.com" target="_blank" rel="noopener noreferrer">ShareChat</a>
-                    <a href="https://mojapp.in" target="_blank" rel="noopener noreferrer">Moj</a>
-                    <a href="https://x.com/indianbhaktidhara" target="_blank" rel="noopener noreferrer">X</a>
-                    <a href="https://www.linkedin.com/in/indian-bhakti-dhara" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                    <a href="https://www.quora.com/profile/Indian-Bhakti-Dhara" target="_blank" rel="noopener noreferrer">Quora</a>
-                    <a href="https://discord.com/servers" target="_blank" rel="noopener noreferrer">Discord</a>
+                    <a href="https://www.youtube.com/channel/UCzzSIieprFvZI8Tt2_1joQQ">YouTube</a>
+                    <a href="https://instagram.com/indianbhaktidhara">Instagram</a>
+                    <a href="https://www.threads.net/@indianbhaktidhara">Threads</a>
+                    <a href="https://www.facebook.com/share/1CoXdpRr1S/">Facebook</a>
+                    <a href="https://whatsapp.com/channel/0029Vb5YARhLNSaE4zCscQ38">WhatsApp</a>
+                    <a href="https://t.me/indianbhaktidhara">Telegram</a>
+                    <a href="https://indianbhaktidhara.substack.com">Substack</a>
+                    <a href="https://www.reddit.com/user/indianbhaktidhara/">Reddit</a>
+                    <a href="https://bsky.app/profile/indianbhaktidhara.bsky.social">Bluesky</a>
+                    <a href="https://medium.com/@indianbhaktidhara">Medium</a>
+                    <a href="https://pin.it/5iQtBc5Af">Pinterest</a>
+                    <a href="https://sharechat.com/">ShareChat</a>
+                    <a href="https://mojapp.in/">Moj</a>
+                    <a href="https://x.com/indianbhaktidhara">X</a>
+                    <a href="https://www.linkedin.com/in/indian-bhakti-dhara">LinkedIn</a>
+                    <a href="https://www.quora.com/profile/Indian-Bhakti-Dhara">Quora</a>
+                    <a href="https://discord.com/servers">Discord</a>
                 </div>
             </div>
             <div class="copyright">© <span id="year"></span> Indian Bhakti Dhara. All rights reserved.</div>

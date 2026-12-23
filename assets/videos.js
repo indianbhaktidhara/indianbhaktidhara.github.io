@@ -1,6 +1,10 @@
 // Edit this list in GitHub to update the site's video cards.
 // Use the YouTube ID only; categories include Bhajans, Gita & Katha, Yatra, Live Jaap, Stotram, and Shorts.
 window.IBD_VIDEOS = [
+    {"publishedAt":"2026-12-23","title":"केदारनाथ में शिव ने नर-नारायण को क्या वचन दिया? | द्वादश ज्योतिर्लिंग · भाग 06","category":"Gita \u0026 Katha","description":"The Kedarnath Jyotirlinga story of Shiva and Nar-Narayan.","id":"QZSO1Jnv9tA"},
+    {"publishedAt":"2026-12-22","title":"नटराज के नृत्य में डमरू, अग्नि और उठा पैर क्या कहते हैं? | Shiva Nataraja","category":"Gita \u0026 Katha","description":"Discover the meaning of the damaru, fire, and raised foot in the Nataraja dance.","id":"JOl-TDNHU8c"},
+    {"publishedAt":"2026-12-21","title":"श्री हनुमान भक्ति भजन संग्रह | Hanuman Circuit \u0026 Devotional Jukebox · Non-Stop 12 Min","category":"Bhajans","description":"A collection of Hanuman bhajans for prayer, meditation, and peaceful listening.","id":"48Kx0aJ4Cmc"},
+    {"publishedAt":"2026-12-21","title":"दत्तात्रेय के 24 गुरु: मौन प्रकृति क्या सिखाती है? | Dattatreya Katha","category":"Gita \u0026 Katha","description":"A Dattatreya katha about lessons taught by nature and the 24 gurus.","id":"1KS4ObpXT4w"},
     { id: "oLOp5PLatzU", title: "गीता उपदेश देकर भी कृष्ण ने चुनाव अर्जुन पर क्यों छोड़ा? | Gita Updesh", category: "Gita & Katha", publishedAt: "2026-12-18", description: "A reflection on Krishna's Gita teaching and Arjuna's choice." },
     { id: "phXa1funPzs", title: "माँ लक्ष्मी क्यों नहीं आतीं? ये गलती मत करना | Mahalaxmi Katha", category: "Gita & Katha", publishedAt: "2026-12-18", description: "A devotional katha exploring the worship of Maa Lakshmi." },
     { id: "KzysvOTQtP0", title: "श्री कृष्ण भक्ति भजन संग्रह | Krishna Bhajan Jukebox · Non-Stop 15 Min", category: "Bhajans", publishedAt: "2026-12-18", description: "Radha-Krishna bhajans for prayer, reflection and a peaceful start to the day." },
